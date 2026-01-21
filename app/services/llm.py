@@ -1,7 +1,7 @@
 import ollama
 import json
+from app.config import config
 
-# This is the robust debugging version of the function
 def classify_email_intent_local(email_content):
     """Uses a local LLM to classify the intent of an email."""
     system_prompt = """
@@ -13,7 +13,7 @@ def classify_email_intent_local(email_content):
     try:
         print("--- Attempting to call Ollama for classification... ---")
         response = ollama.chat(
-            model='gemma3:4b',  # This should now exist on your machine
+            model=config.OLLAMA_MODEL,
             messages=[
                 {'role': 'system', 'content': system_prompt},
                 {'role': 'user', 'content': f"Email content:\n\n{email_content}"},
@@ -27,22 +27,18 @@ def classify_email_intent_local(email_content):
             print("--- RAW OLLAMA RESPONSE ---")
             print(raw_content)
             print("---------------------------")
-
             return json.loads(raw_content)
         else:
             print("!!! ERROR: Ollama response was empty or malformed. !!!")
-            print("Full Response Object:", response)
             return None
 
     except Exception as e:
         print(f"!!! An exception occurred during the classification process: {e} !!!")
         return None
 
-# This is your original function, include it as well
 def generate_reply_local(email_content, intent, context=None):
     """
-    Uses Gemma 2 to generate a context-aware reply.
-    Dynamically adjusts its prompt based on the provided context.
+    Uses LLM to generate a context-aware reply.
     """
     base_prompt = f"""
     You are a helpful email assistant. Your task is to draft a polite, professional, and concise reply 
@@ -65,7 +61,7 @@ def generate_reply_local(email_content, intent, context=None):
 
     try:
         response = ollama.chat(
-            model='gemma3:4b',  # Or your preferred model for generation
+            model=config.OLLAMA_MODEL,
             messages=[
                 {'role': 'system', 'content': system_prompt},
                 {'role': 'user', 'content': f"Here is the original email:\n\n{email_content}"},

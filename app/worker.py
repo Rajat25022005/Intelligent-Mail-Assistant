@@ -1,28 +1,11 @@
-
 import time
 import datetime
-from googleapiclient.discovery import build
 from email.mime.text import MIMEText
-import base64
 
-# Import our custom service functions
-from gmail_service import get_gmail_service, send_email, apply_label_to_email
-from llm_handler import classify_email_intent_local, generate_reply_local
-from rag_service import query_rag
-
-# --- Helper Functions ---
-def get_email_body(message):
-    if 'parts' in message['payload']:
-        parts = message['payload']['parts']
-        data = ""
-        for part in parts:
-            if part.get('mimeType') == 'text/plain' and 'data' in part['body']:
-                data = part['body']['data']
-                return base64.urlsafe_b64decode(data).decode('utf-8')
-    elif 'data' in message['payload']['body']:
-        data = message['payload']['body']['data']
-        return base64.urlsafe_b64decode(data).decode('utf-8')
-    return ""
+from app.services.gmail import get_gmail_service, send_email, apply_label_to_email
+from app.services.llm import classify_email_intent_local, generate_reply_local
+from app.services.rag import query_rag
+from app.utils.email_utils import get_email_body
 
 def process_single_email(service, message_info):
     """
@@ -91,7 +74,7 @@ def process_single_email(service, message_info):
 
 def main_loop():
     """The main continuous loop of the application."""
-    print("Starting Intelligent Mail Assistant Service...")
+    print("Starting Intelligent Mail Assistant Service (Worker)...")
     service = get_gmail_service()
     if not service:
         print("Could not connect to Gmail. Exiting.")
@@ -101,11 +84,10 @@ def main_loop():
         try:
             print(f"\n--- Checking for new mail at {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} ---")
             
-            # Fetch only messages that are in INBOX and DO NOT have the 'ProcessedByAI' label
             results = service.users().messages().list(
                 userId='me', 
                 labelIds=['INBOX'],
-                q="-label:ProcessedByAI" # The magic query
+                q="-label:ProcessedByAI" 
             ).execute()
             
             messages = results.get('messages', [])
@@ -121,7 +103,6 @@ def main_loop():
             print(f"An unexpected error occurred: {e}")
             print("Continuing...")
 
-        # Wait for 10 minutes before the next check
         print("\n Waiting for 10 minutes (600 seconds) before next check")
         time.sleep(600)
 
