@@ -1,0 +1,28 @@
+# Overlay to attach nexus-mail directly to an existing Rajat25022005/Nexus-chat stack
+# Usage: docker compose -f docker-compose.yml -f docker-compose.nexus.yml up --build
+services:
+  nexus-mail-server:
+    environment:
+      NEXUS_MODE: "true"
+      LLM_PROVIDER: "nexus_gateway"
+      NEXUS_GATEWAY_URL: "http://nexus-ai-gateway:8081"
+      RAG_PROVIDER: "nexus_rag"
+      NEXUS_RAG_URL: "http://nexus-rag:8000"
+      STORE_DRIVER: "postgres"
+      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:postgres@postgres:5432/nexus?sslmode=disable}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      REDIS_EVENTS_CHANNEL: "nexus:events"
+      NEXUS_MAIL_CHANNEL_ID: "mail-assistant"
+
+  nexus-mail-worker:
+    environment:
+      NEXUS_MODE: "true"
+      LLM_PROVIDER: "nexus_gateway"
+      NEXUS_GATEWAY_URL: "http://nexus-ai-gateway:8081"
+      RAG_PROVIDER: "nexus_rag"
+      NEXUS_RAG_URL: "http://nexus-rag:8000"
+      STORE_DRIVER: "postgres"
+      DATABASE_URL: ${DATABASE_URL:-postgres://postgres:postgres@postgres:5432/nexus?sslmode=disable}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      REDIS_EVENTS_CHANNEL: "nexus:events"
+      NEXUS_MAIL_CHANNEL_ID: "mail-assistant"

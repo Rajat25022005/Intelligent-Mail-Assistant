@@ -1,9 +1,26 @@
-__pycache__/
-*.pyc
+# Go build outputs
+bin/
+*.exe
+*.test
+coverage.out
+
+# Environment & secrets (NEVER commit)
 .env
-.venv/
-venv/
+.env.local
 credentials.json
 token.json
+
+# Local data & caches
+data/*.db
+data/*.db-*
+data/chroma_db/
 my_knowledge_base/
+
+# Legacy Python artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
 .DS_Store

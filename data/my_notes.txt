@@ -1,5 +1,5 @@
-Project Phoenix is the codename for the new marketing analytics dashboard.
-The project deadline is July 31st, 2025.
-The main point of contact for Project Phoenix is Sarah Jones.
-My personal frequent flyer number with AirLink is AL-12345678.
-The server IP address for the staging environment is 192.168.1.100.
+[public] Project Phoenix is the codename for the new marketing analytics dashboard.
+[public] The Project Phoenix milestone deadline is July 31st, 2026.
+[public] The main point of contact for Project Phoenix is Sarah Jones (sarah@company.example).
+[private] My personal frequent flyer number with AirLink is AL-12345678.
+[private] The internal staging server IP address is 192.168.1.100.

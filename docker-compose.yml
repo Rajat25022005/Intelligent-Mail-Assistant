@@ -1,0 +1,29 @@
+services:
+  nexus-mail-server:
+    build: .
+    ports:
+      - "8090:8090"
+    env_file:
+      - .env
+    environment:
+      PORT: "8090"
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-mock}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      RAG_PROVIDER: ${RAG_PROVIDER:-local}
+      STORE_DRIVER: ${STORE_DRIVER:-memory}
+      ACTION_MODE: ${ACTION_MODE:-draft}
+    restart: unless-stopped
+
+  nexus-mail-worker:
+    build: .
+    entrypoint: ["nexus-mail-worker"]
+    env_file:
+      - .env
+    environment:
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-mock}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      RAG_PROVIDER: ${RAG_PROVIDER:-local}
+      STORE_DRIVER: ${STORE_DRIVER:-memory}
+      ACTION_MODE: ${ACTION_MODE:-draft}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-120}
+    restart: unless-stopped

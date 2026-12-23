@@ -1,0 +1,141 @@
+syntax = "proto3";
+package nexus.mail;
+
+option go_package = "github.com/Rajat25022005/Intelligent-Mail-Assistant/pkg/pb/mail;mail";
+
+// MailAssistantService exposes Intelligent Mail Assistant operations to Nexus-chat services.
+service MailAssistantService {
+  rpc SyncAccount (SyncAccountRequest) returns (SyncAccountResponse);
+  rpc ListThreads (ListThreadsRequest) returns (ListThreadsResponse);
+  rpc GetThread (GetThreadRequest) returns (ThreadDetail);
+  rpc ApproveDraft (ApproveDraftRequest) returns (ActionResponse);
+  rpc DismissDraft (DismissDraftRequest) returns (ActionResponse);
+  rpc RegenerateDraft (RegenerateDraftRequest) returns (stream DraftChunk);
+  rpc GetDigest (DigestRequest) returns (DigestResponse);
+}
+
+message SyncAccountRequest {
+  string tenant_id = 1;
+  string account_id = 2;
+  int32 max_messages = 3;
+}
+
+message SyncOutcome {
+  string external_message_id = 1;
+  string thread_id = 2;
+  string subject = 3;
+  string intent = 4;
+  string action = 5;
+  string reason = 6;
+  bool injection_flagged = 7;
+}
+
+message SyncAccountResponse {
+  int32 processed_count = 1;
+  repeated SyncOutcome outcomes = 2;
+}
+
+message ListThreadsRequest {
+  string tenant_id = 1;
+  string status = 2;
+  string intent = 3;
+  int32 min_priority = 4;
+  int32 limit = 5;
+}
+
+message ThreadSummary {
+  string id = 1;
+  string external_thread_id = 2;
+  string subject = 3;
+  string summary = 4;
+  string status = 5;
+  string intent = 6;
+  int32 priority = 7;
+  bool needs_reply = 8;
+  string last_message_at = 9;
+}
+
+message ListThreadsResponse {
+  repeated ThreadSummary threads = 1;
+}
+
+message GetThreadRequest {
+  string tenant_id = 1;
+  string thread_id = 2;
+}
+
+message RAGCitation {
+  string content = 1;
+  float score = 2;
+  string source = 3;
+  string sensitivity = 4;
+}
+
+message CalendarSlot {
+  string start_rfc3339 = 1;
+  string end_rfc3339 = 2;
+  string timezone = 3;
+}
+
+message Draft {
+  string id = 1;
+  string thread_id = 2;
+  string gmail_draft_id = 3;
+  string body = 4;
+  string tone = 5;
+  float confidence = 6;
+  string status = 7;
+  repeated RAGCitation citations = 8;
+  repeated CalendarSlot calendar_slots = 9;
+  string a2ui_card = 10;
+}
+
+message ThreadDetail {
+  ThreadSummary thread = 1;
+  Draft latest_draft = 2;
+}
+
+message ApproveDraftRequest {
+  string tenant_id = 1;
+  string draft_id = 2;
+  string edited_body = 3;
+  bool create_calendar_event = 4;
+}
+
+message DismissDraftRequest {
+  string tenant_id = 1;
+  string draft_id = 2;
+  string reason = 3;
+}
+
+message ActionResponse {
+  bool success = 1;
+  string status = 2;
+  string message = 3;
+}
+
+message RegenerateDraftRequest {
+  string tenant_id = 1;
+  string draft_id = 2;
+  string tone = 3;
+  string instructions = 4;
+}
+
+message DraftChunk {
+  string delta = 1;
+  bool is_final = 2;
+}
+
+message DigestRequest {
+  string tenant_id = 1;
+  string since_rfc3339 = 2;
+}
+
+message DigestResponse {
+  string generated_at = 1;
+  int32 total_processed = 2;
+  int32 awaiting_approval = 3;
+  int32 high_priority_count = 4;
+  int32 blocked_injections = 5;
+  repeated ThreadSummary highlights = 6;
+}

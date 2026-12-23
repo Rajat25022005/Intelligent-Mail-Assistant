@@ -1,0 +1,34 @@
+syntax = "proto3";
+package nexus.gateway;
+
+option go_package = "github.com/Rajat25022005/Intelligent-Mail-Assistant/pkg/pb/gateway;gateway";
+
+// Matches Rajat25022005/Nexus-chat proto/gateway/gateway.proto
+service AIGatewayService {
+  rpc Generate (GenerateRequest) returns (GenerateResponse);
+  rpc StreamResponse (GenerateRequest) returns (stream GenerateChunk);
+}
+
+message GenerateRequest {
+  string prompt = 1;
+  string context = 2;
+  string model_hint = 3;   // "fast", "quality", "code", or specific model
+  string tenant_id = 4;
+}
+
+message GenerateResponse {
+  string content = 1;
+  string model_used = 2;
+  int32 prompt_tokens = 3;
+  int32 completion_tokens = 4;
+  int64 reasoning_tokens = 5;
+}
+
+message GenerateChunk {
+  string delta = 1;         // Incremental text chunk
+  bool is_final = 2;
+  string model_used = 3;
+  int64 prompt_tokens = 4;
+  int64 completion_tokens = 5;
+  int64 reasoning_tokens = 6;
+}

@@ -1,0 +1,55 @@
+syntax = "proto3";
+package nexus.rag;
+
+option go_package = "github.com/Rajat25022005/Intelligent-Mail-Assistant/pkg/pb/rag;rag";
+
+// Matches Rajat25022005/Nexus-chat proto/rag/rag.proto
+service RAGService {
+  rpc RetrieveContext (RetrieveRequest) returns (RetrieveResponse);
+  rpc EmbedAndStore (EmbedRequest) returns (EmbedResponse);
+}
+
+message RetrieveRequest {
+  string query = 1;
+  string tenant_id = 2;
+  string group_id = 3;
+  string chat_id = 4;
+  int32 top_k = 5;
+  string workspace_id = 6;
+  float min_score = 7;
+}
+
+message RetrieveResponse {
+  repeated ContextChunk chunks = 1;
+  int32 total_tokens = 2;
+  bool is_truncated = 3;
+  float retrieval_latency_ms = 4;
+}
+
+message ContextChunk {
+  string content = 1;
+  float score = 2;
+  string source_user_id = 3;
+  string message_id = 4;
+  int32 chunk_index = 5;
+}
+
+message EmbedRequest {
+  string content = 1;
+  string tenant_id = 2;
+  string workspace_id = 3;
+  string group_id = 4;
+  string chat_id = 5;
+  string user_id = 6;
+  string role = 7;
+  int64 created_at = 8;
+  string message_id = 9;
+  int32 chunk_index = 10;
+  int32 total_chunks = 11;
+}
+
+message EmbedResponse {
+  bool success = 1;
+  string message = 2;
+  string point_id = 3;
+}
