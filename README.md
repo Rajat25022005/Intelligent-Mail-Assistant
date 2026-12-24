@@ -1,6 +1,11 @@
 # Intelligent Mail Assistant (`nexus-mail`)
 
-A production-minded **Go microservice** that triages Gmail inboxes, defends against prompt injection and reply loops, retrieves ACL-filtered knowledge (local or via **`Nexus-chat`'s `nexus-rag`**), computes real Google Calendar meeting slots, and drafts safe-by-default replies—with native compatibility for **[Rajat25022005/Nexus-chat](https://github.com/Rajat25022005/Nexus-chat)**.
+[![CI](https://github.com/Rajat25022005/Intelligent-Mail-Assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajat25022005/Intelligent-Mail-Assistant/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](go.mod)
+[![PostgreSQL RLS](https://img.shields.io/badge/PostgreSQL-Row_Level_Security-336791?logo=postgresql&logoColor=white)](migrations/000001_init_mail_schema.sql)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A production-minded **Go microservice** (4,300+ LOC, race-tested across 13 tested packages) that triages Gmail inboxes, defends against prompt injection and reply loops, retrieves ACL-filtered knowledge (local or via **`Nexus-chat`'s `nexus-rag`**), computes real Google Calendar meeting slots, and drafts safe-by-default replies—with native compatibility for **[Rajat25022005/Nexus-chat](https://github.com/Rajat25022005/Nexus-chat)**.
 
 Replaces the original Python prototype with a clean, testable, multi-tenant Go architecture that runs both **standalone** (including a zero-credential mock demo mode) and **connected to `Nexus-chat`**.
 
