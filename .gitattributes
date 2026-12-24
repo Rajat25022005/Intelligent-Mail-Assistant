@@ -1,0 +1,3 @@
+*.go linguist-detectable=true
+*.sql linguist-detectable=true
+*.proto linguist-detectable=true
